@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Samsung Galaxy A26 5G - My Phone Store</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            background: #111;
+            color: white;
+
+            padding: 18px 7%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #4caf50;
+        }
+
+        nav ul {
+            list-style: none;
+
+            display: flex;
+
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #4caf50;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: white;
+
+            padding: 50px 20px;
+
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #666;
+
+            font-size: 18px;
+        }
+
+        /* PHONE */
+
+        .phone-section {
+
+            max-width: 1100px;
+
+            margin: 50px auto;
+
+            padding: 20px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 50px;
+
+            background: white;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.12);
+        }
+
+        .phone-image {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+        }
+
+        .phone-image img {
+
+            width: 350px;
+
+            height: 450px;
+
+            object-fit: contain;
+
+            max-width: 100%;
+        }
+
+        .phone-info {
+            padding: 20px;
+        }
+
+        .phone-info h2 {
+
+            font-size: 32px;
+
+            margin-bottom: 15px;
+        }
+
+        .price {
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            color: #4caf50;
+
+            margin: 20px 0;
+        }
+
+        /* FEATURES */
+
+        .features {
+            margin-top: 25px;
+        }
+
+        .features h3 {
+
+            font-size: 24px;
+
+            margin-bottom: 15px;
+        }
+
+        .feature-box {
+
+            margin-bottom: 20px;
+        }
+
+        .feature-box h4 {
+
+            font-size: 18px;
+
+            margin-bottom: 8px;
+        }
+
+        .feature-box ul {
+
+            padding-left: 20px;
+
+            color: #666;
+
+            line-height: 1.7;
+        }
+
+        /* BUTTON */
+
+        .buy-button {
+
+            display: inline-block;
+
+            background: #4caf50;
+
+            color: white;
+
+            padding: 14px 30px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            margin-top: 20px;
+        }
+
+        .buy-button:hover {
+
+            background: #388e3c;
+        }
+
+        .back-button {
+
+            display: inline-block;
+
+            background: #111;
+
+            color: white;
+
+            padding: 12px 25px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            margin-left: 10px;
+        }
+
+        /* FOOTER */
+
+        footer {
+
+            background: #111;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 25px;
+
+            margin-top: 50px;
+        }
+
+        footer p {
+
+            color: #aaa;
+
+            margin: 5px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            nav {
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+            nav ul {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .phone-section {
+
+                grid-template-columns: 1fr;
+
+                margin: 25px;
+            }
+
+            .hero h1 {
+
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">
+            📱 My Phone Store
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="home.html">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="index.html">
+                    OPPO
+                </a>
+            </li>
+
+            <li>
+                <a href="samsung.html">
+                    Samsung
+                </a>
+            </li>
+
+            <li>
+                <a href="iphone.html">
+                    iPhone
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <h1>
+            Samsung Galaxy A26 5G
+        </h1>
+
+        <p>
+            Stylish design with powerful features
+        </p>
+
+    </section>
+
+
+    <!-- PHONE -->
+
+    <section class="phone-section">
+
+
+        <!-- IMAGE -->
+
+        <div class="phone-image">
+
+            <img
+                src="images/samsung.png"
+                alt="Samsung Galaxy A26 5G">
+
+        </div>
+
+
+        <!-- INFORMATION -->
+
+        <div class="phone-info">
+
+            <h2>
+                Samsung Galaxy A26 5G
+            </h2>
+
+            <p>
+                A stylish 5G smartphone with
+                a beautiful Super AMOLED display,
+                capable cameras and long battery life.
+            </p>
+
+
+            <div class="price">
+                ₹25,000
+            </div>
+
+
+            <!-- FEATURES -->
+
+            <div class="features">
+
+                <h3>
+                    Key Features
+                </h3>
+
+
+                <!-- DISPLAY -->
+
+                <div class="feature-box">
+
+                    <h4>
+                        📱 Display
+                    </h4>
+
+                    <ul>
+
+                        <li>
+                            6.7-inch Super AMOLED display
+                        </li>
+
+                        <li>
+                            Full HD+ resolution
+                        </li>
+
+                        <li>
+                            Smooth refresh rate
+                        </li>
+
+                        <li>
+                            Bright and vibrant colors
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- BATTERY -->
+
+                <div class="feature-box">
+
+                    <h4>
+                        🔋 Battery
+                    </h4>
+
+                    <ul>
+
+                        <li>
+                            Large-capacity battery
+                        </li>
+
+                        <li>
+                            Long-lasting daily usage
+                        </li>
+
+                        <li>
+                            Supports fast charging
+                        </li>
+
+                        <li>
+                            Good battery efficiency
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- CAMERA -->
+
+                <div class="feature-box">
+
+                    <h4>
+                        📷 Camera
+                    </h4>
+
+                    <ul>
+
+                        <li>
+                            High-resolution main camera
+                        </li>
+
+                        <li>
+                            Ultra-wide camera
+                        </li>
+
+                        <li>
+                            Macro camera
+                        </li>
+
+                        <li>
+                            Good portrait photography
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- PERFORMANCE -->
+
+                <div class="feature-box">
+
+                    <h4>
+                        ⚡ Performance
+                    </h4>
+
+                    <ul>
+
+                        <li>
+                            5G connectivity
+                        </li>
+
+                        <li>
+                            Smooth multitasking
+                        </li>
+
+                        <li>
+                            Good everyday performance
+                        </li>
+
+                        <li>
+                            Suitable for gaming
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- STORAGE -->
+
+                <div class="feature-box">
+
+                    <h4>
+                        💾 Storage
+                    </h4>
+
+                    <ul>
+
+                        <li>
+                            Multiple storage options
+                        </li>
+
+                        <li>
+                            Plenty of space for apps
+                        </li>
+
+                        <li>
+                            Space for photos and videos
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- BUY -->
+
+                <a
+                    href="buy.html?phone=samsung"
+                    class="buy-button">
+
+                    🛒 Buy Now
+
+                </a>
+
+
+                <a
+                    href="home.html"
+                    class="back-button">
+
+                    ← Back
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 My Phone Store
+        </p>
+
+        <p>
+            Explore. Compare. Choose.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

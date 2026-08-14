@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Buy Phone - My Phone Store</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            background: #111;
+            color: white;
+
+            padding: 18px 7%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #4caf50;
+        }
+
+        nav ul {
+            list-style: none;
+
+            display: flex;
+
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #4caf50;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            max-width: 850px;
+
+            margin: 50px auto;
+
+            padding: 20px;
+        }
+
+        .buy-card {
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.12);
+        }
+
+        .buy-card h1 {
+            text-align: center;
+
+            margin-bottom: 30px;
+        }
+
+        /* PHONE */
+
+        .phone-selected {
+            text-align: center;
+
+            background: #f5f5f5;
+
+            padding: 25px;
+
+            border-radius: 12px;
+
+            margin-bottom: 25px;
+        }
+
+        .phone-selected h2 {
+            color: #4caf50;
+
+            margin-bottom: 8px;
+        }
+
+        /* PRICE */
+
+        .price-box {
+            text-align: center;
+
+            padding: 20px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 10px;
+
+            margin-bottom: 25px;
+        }
+
+        .price-label {
+            color: #666;
+
+            margin-bottom: 8px;
+        }
+
+        #phonePrice {
+            font-size: 30px;
+
+            font-weight: bold;
+
+            color: #4caf50;
+        }
+
+        /* QUANTITY */
+
+        .quantity-section {
+            text-align: center;
+
+            margin-bottom: 25px;
+        }
+
+        .quantity-section h3 {
+            margin-bottom: 15px;
+        }
+
+        .quantity-control {
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .quantity-button {
+            width: 40px;
+
+            height: 40px;
+
+            border: none;
+
+            background: #111;
+
+            color: white;
+
+            font-size: 22px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+        }
+
+        .quantity-button:hover {
+            background: #4caf50;
+        }
+
+        #quantity {
+            font-size: 22px;
+
+            font-weight: bold;
+
+            min-width: 40px;
+        }
+
+        /* TOTAL */
+
+        .total-box {
+            text-align: center;
+
+            background: #e8f5e9;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            margin-bottom: 30px;
+        }
+
+        .total-box p {
+            font-size: 18px;
+        }
+
+        #totalPrice {
+            font-size: 30px;
+
+            font-weight: bold;
+
+            color: #388e3c;
+
+            margin-top: 8px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 7px;
+
+            font-size: 16px;
+
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #4caf50;
+        }
+
+        .form-group textarea {
+            height: 100px;
+
+            resize: none;
+        }
+
+        /* ORDER BUTTON */
+
+        .order-button {
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #4caf50;
+
+            color: white;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .order-button:hover {
+            background: #388e3c;
+        }
+
+        /* BACK */
+
+        .back-button {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 15px;
+
+            padding: 13px;
+
+            background: #111;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+        }
+
+        .back-button:hover {
+            background: #333;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            nav {
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .buy-card {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">
+            📱 My Phone Store
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="home.html">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="index.html">
+                    OPPO
+                </a>
+            </li>
+
+            <li>
+                <a href="samsung.html">
+                    Samsung
+                </a>
+            </li>
+
+            <li>
+                <a href="iphone.html">
+                    iPhone
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <div class="buy-card">
+
+            <h1>
+                🛒 Buy Your Phone
+            </h1>
+
+
+            <!-- PHONE -->
+
+            <div class="phone-selected">
+
+                <h2 id="phoneName">
+                    Loading...
+                </h2>
+
+                <p>
+                    Selected Smartphone
+                </p>
+
+            </div>
+
+
+            <!-- PRICE -->
+
+            <div class="price-box">
+
+                <div class="price-label">
+                    Price per Phone
+                </div>
+
+                <div id="phonePrice">
+                    ₹0
+                </div>
+
+            </div>
+
+
+            <!-- QUANTITY -->
+
+            <div class="quantity-section">
+
+                <h3>
+                    Select Quantity
+                </h3>
+
+                <div class="quantity-control">
+
+                    <button
+                        type="button"
+                        class="quantity-button"
+                        onclick="decreaseQuantity()">
+
+                        −
+
+                    </button>
+
+                    <span id="quantity">
+                        1
+                    </span>
+
+                    <button
+                        type="button"
+                        class="quantity-button"
+                        onclick="increaseQuantity()">
+
+                        +
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOTAL -->
+
+            <div class="total-box">
+
+                <p>
+                    Total Price
+                </p>
+
+                <div id="totalPrice">
+                    ₹0
+                </div>
+
+            </div>
+
+
+            <!-- CUSTOMER FORM -->
+
+            <form id="orderForm">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Enter your name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Mobile Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="mobileNumber"
+                        placeholder="Enter 10 digit mobile number"
+                        maxlength="10"
+                        pattern="[0-9]{10}"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Delivery Address
+                    </label>
+
+                    <textarea
+                        id="address"
+                        placeholder="Enter your complete address"
+                        required></textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Payment Method
+                    </label>
+
+                    <select id="paymentMethod">
+
+                        <option>
+                            Cash on Delivery
+                        </option>
+
+                        <option>
+                            UPI
+                        </option>
+
+                        <option>
+                            Credit / Debit Card
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="order-button">
+
+                    🛒 Place Order
+
+                </button>
+
+            </form>
+
+
+            <a
+                href="home.html"
+                class="back-button">
+
+                ← Back to Home
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p style="
+            background:#111;
+            color:#aaa;
+            text-align:center;
+            padding:25px;
+        ">
+
+            © 2026 My Phone Store
+
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* PHONE DATA */
+
+        let phoneName =
+            document.getElementById("phoneName");
+
+        let phonePrice =
+            document.getElementById("phonePrice");
+
+        let totalPrice =
+            document.getElementById("totalPrice");
+
+        let quantityDisplay =
+            document.getElementById("quantity");
+
+
+        let quantity = 1;
+
+        let price = 0;
+
+
+        /* GET PHONE FROM URL */
+
+        let url =
+            new URLSearchParams(
+                window.location.search
+            );
+
+        let selectedPhone =
+            url.get("phone");
+
+
+        /* SELECT PHONE */
+
+        if (selectedPhone === "oppo") {
+
+            phoneName.innerText =
+                "OPPO A3 Pro 5G";
+
+            price = 18000;
+
+        }
+
+        else if (selectedPhone === "samsung") {
+
+            phoneName.innerText =
+                "Samsung Galaxy A26 5G";
+
+            price = 25000;
+
+        }
+
+        else if (selectedPhone === "iphone") {
+
+            phoneName.innerText =
+                "iPhone";
+
+            price = 50000;
+
+        }
+
+        else {
+
+            phoneName.innerText =
+                "No Phone Selected";
+
+            price = 0;
+
+        }
+
+
+        /* SHOW PRICE */
+
+        phonePrice.innerText =
+            "₹" +
+            price.toLocaleString("en-IN");
+
+
+        /* UPDATE TOTAL */
+
+        function updateTotal() {
+
+            let total =
+                price * quantity;
+
+            quantityDisplay.innerText =
+                quantity;
+
+            totalPrice.innerText =
+                "₹" +
+                total.toLocaleString("en-IN");
+
+        }
+
+
+        updateTotal();
+
+
+        /* INCREASE */
+
+        function increaseQuantity() {
+
+            if (quantity < 10) {
+
+                quantity++;
+
+                updateTotal();
+
+            }
+
+        }
+
+
+        /* DECREASE */
+
+        function decreaseQuantity() {
+
+            if (quantity > 1) {
+
+                quantity--;
+
+                updateTotal();
+
+            }
+
+        }
+
+
+        /* PLACE ORDER */
+
+        document
+            .getElementById("orderForm")
+            .addEventListener(
+                "submit",
+                function(event) {
+
+                    event.preventDefault();
+
+
+                    let customerName =
+                        document
+                        .getElementById(
+                            "customerName"
+                        )
+                        .value;
+
+
+                    let mobileNumber =
+                        document
+                        .getElementById(
+                            "mobileNumber"
+                        )
+                        .value;
+
+
+                    let address =
+                        document
+                        .getElementById(
+                            "address"
+                        )
+                        .value;
+
+
+                    let paymentMethod =
+                        document
+                        .getElementById(
+                            "paymentMethod"
+                        )
+                        .value;
+
+
+                    let total =
+                        price * quantity;
+
+
+                    /* OPEN ORDER PAGE */
+
+                    let orderURL =
+                        "order.html?" +
+
+                        "phone=" +
+                        encodeURIComponent(
+                            phoneName.innerText
+                        ) +
+
+                        "&quantity=" +
+                        quantity +
+
+                        "&total=" +
+                        total.toLocaleString("en-IN") +
+
+                        "&customer=" +
+                        encodeURIComponent(
+                            customerName
+                        ) +
+
+                        "&payment=" +
+                        encodeURIComponent(
+                            paymentMethod
+                        );
+
+
+                    window.location.href =
+                        orderURL;
+
+                });
+
+
+    </script>
+
+
+</body>
+
+</html>

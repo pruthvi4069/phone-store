@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Phone Store</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        nav {
+            background: #111;
+            color: white;
+
+            padding: 18px 7%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+        }
+
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #4caf50;
+        }
+
+
+        nav ul {
+            list-style: none;
+
+            display: flex;
+
+            gap: 30px;
+        }
+
+
+        nav a {
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 16px;
+        }
+
+
+        nav a:hover {
+            color: #4caf50;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            background: white;
+
+            text-align: center;
+
+            padding: 75px 20px;
+        }
+
+
+        .hero h1 {
+            font-size: 48px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .hero h1 span {
+            color: #4caf50;
+        }
+
+
+        .hero p {
+            font-size: 20px;
+
+            color: #666;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* SEARCH */
+
+        .search-box {
+
+            width: 500px;
+
+            max-width: 90%;
+
+            padding: 15px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 30px;
+
+            font-size: 17px;
+
+            outline: none;
+        }
+
+
+        .search-box:focus {
+            border-color: #4caf50;
+        }
+
+
+        /* =========================
+           PHONES
+        ========================= */
+
+        .phones {
+
+            padding: 70px 8%;
+
+            text-align: center;
+        }
+
+
+        .phones h2 {
+
+            font-size: 35px;
+
+            margin-bottom: 40px;
+        }
+
+
+        .phone-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 30px;
+
+            max-width: 1200px;
+
+            margin: auto;
+        }
+
+
+        /* =========================
+           PHONE CARD
+        ========================= */
+
+        .phone-card {
+
+            background: white;
+
+            border-radius: 15px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,0.12);
+
+            transition:
+                transform 0.3s,
+                box-shadow 0.3s;
+        }
+
+
+        .phone-card:hover {
+
+            transform:
+                translateY(-8px);
+
+            box-shadow:
+                0 10px 30px
+                rgba(0,0,0,0.2);
+        }
+
+
+        /* PHONE IMAGE */
+
+        .phone-image {
+
+            height: 300px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+
+        .phone-image img {
+
+            width: 220px;
+
+            height: 290px;
+
+            object-fit: contain;
+
+            max-width: 100%;
+        }
+
+
+        /* PHONE DETAILS */
+
+        .phone-card h3 {
+
+            font-size: 23px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .phone-card p {
+
+            color: #666;
+
+            margin: 8px 0;
+
+            line-height: 1.5;
+        }
+
+
+        .price {
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            margin: 15px 0;
+
+            color: #4caf50;
+        }
+
+
+        /* BUTTON */
+
+        .view-button {
+
+            display: inline-block;
+
+            background: #111;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 12px 25px;
+
+            border-radius: 7px;
+
+            font-size: 16px;
+
+            margin-top: 10px;
+
+            transition: 0.3s;
+        }
+
+
+        .view-button:hover {
+
+            background: #4caf50;
+        }
+
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about {
+
+            background: white;
+
+            padding: 70px 20px;
+
+            text-align: center;
+        }
+
+
+        .about h2 {
+
+            font-size: 35px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .about p {
+
+            max-width: 750px;
+
+            margin: auto;
+
+            line-height: 1.7;
+
+            color: #666;
+
+            font-size: 17px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            background: #111;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 25px;
+        }
+
+
+        footer p {
+
+            color: #aaa;
+
+            margin: 5px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .phone-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            nav {
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+
+            nav ul {
+
+                gap: 15px;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .hero h1 {
+
+                font-size: 36px;
+            }
+
+
+            .hero p {
+
+                font-size: 17px;
+            }
+
+
+            .phone-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .phones {
+
+                padding: 50px 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <nav>
+
+        <div class="logo">
+            📱 My Phone Store
+        </div>
+
+
+        <ul>
+
+            <li>
+                <a href="home.html">
+                    Home
+                </a>
+            </li>
+
+
+            <li>
+                <a href="#phones">
+                    Phones
+                </a>
+            </li>
+
+
+            <li>
+                <a href="#about">
+                    About
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section
+        class="hero"
+        id="home">
+
+
+        <h1>
+
+            Find Your
+            <span>Perfect Phone</span>
+
+        </h1>
+
+
+        <p>
+
+            Explore smartphones
+            and discover their features.
+
+        </p>
+
+
+        <!-- SEARCH -->
+
+        <input
+
+            type="text"
+
+            id="searchInput"
+
+            class="search-box"
+
+            placeholder="🔍 Search phones..."
+
+            onkeyup="searchPhones()">
+
+    </section>
+
+
+
+    <!-- =========================
+         PHONES
+    ========================= -->
+
+    <section
+        class="phones"
+        id="phones">
+
+
+        <h2>
+            📱 Featured Smartphones
+        </h2>
+
+
+        <div class="phone-grid">
+
+
+            <!-- =====================
+                 OPPO
+            ====================== -->
+
+            <div
+                class="phone-card"
+                data-name="oppo a3 pro 5g">
+
+
+                <div class="phone-image">
+
+                    <img
+
+                        src="images/oppo.png"
+
+                        alt="OPPO A3 Pro 5G">
+
+                </div>
+
+
+                <h3>
+                    OPPO A3 Pro 5G
+                </h3>
+
+
+                <p>
+                    Powerful performance,
+                    beautiful display and
+                    long-lasting battery.
+                </p>
+
+
+                <div class="price">
+                    ₹18,000
+                </div>
+
+
+                <a
+
+                    href="index.html"
+
+                    class="view-button">
+
+                    View Details
+
+                </a>
+
+            </div>
+
+
+
+            <!-- =====================
+                 SAMSUNG
+            ====================== -->
+
+            <div
+                class="phone-card"
+                data-name="samsung galaxy a26 5g">
+
+
+                <div class="phone-image">
+
+                    <img
+
+                        src="images/samsung.png"
+
+                        alt="Samsung Galaxy A26 5G">
+
+                </div>
+
+
+                <h3>
+                    Samsung Galaxy A26 5G
+                </h3>
+
+
+                <p>
+                    Super AMOLED display,
+                    great camera and
+                    5G connectivity.
+                </p>
+
+
+                <div class="price">
+                    ₹25,000
+                </div>
+
+
+                <a
+
+                    href="samsung.html"
+
+                    class="view-button">
+
+                    View Details
+
+                </a>
+
+            </div>
+
+
+
+            <!-- =====================
+                 IPHONE
+            ====================== -->
+
+            <div
+                class="phone-card"
+                data-name="iphone">
+
+
+                <div class="phone-image">
+
+                    <img
+
+                        src="images/iphone.png"
+
+                        alt="iPhone">
+
+                </div>
+
+
+                <h3>
+                    iPhone
+                </h3>
+
+
+                <p>
+                    Premium design,
+                    powerful performance
+                    and advanced camera.
+                </p>
+
+
+                <div class="price">
+                    ₹50,000
+                </div>
+
+
+                <a
+
+                    href="iphone.html"
+
+                    class="view-button">
+
+                    View Details
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         ABOUT
+    ========================= -->
+
+    <section
+        class="about"
+        id="about">
+
+
+        <h2>
+            About My Phone Store
+        </h2>
+
+
+        <p>
+
+            Welcome to My Phone Store.
+            Explore different smartphones,
+            check their features and compare
+            their specifications before
+            choosing your favorite phone.
+
+            Our website provides an
+            interactive way to explore
+            smartphones and learn about
+            their important features.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <p>
+            © 2026 My Phone Store
+        </p>
+
+        <p>
+            Explore. Compare. Choose.
+        </p>
+
+    </footer>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+
+        function searchPhones() {
+
+
+            let input =
+
+                document
+                .getElementById("searchInput")
+                .value
+                .toLowerCase();
+
+
+            let cards =
+
+                document
+                .querySelectorAll(".phone-card");
+
+
+            cards.forEach(
+
+                function(card) {
+
+
+                    let name =
+
+                        card
+                        .getAttribute("data-name");
+
+
+                    if (
+                        name.includes(input)
+                    ) {
+
+                        card.style.display =
+                            "block";
+
+                    }
+
+                    else {
+
+                        card.style.display =
+                            "none";
+
+                    }
+
+                }
+
+            );
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
